@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hajeera Farwin | UI/UX Designer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0c0f14;
+      --bg-secondary: #141820;
+      --fg: #f4f4f5;
+      --muted: #71717a;
+      --accent: #f97316;
+      --accent-light: #fdba74;
+      --card: rgba(24, 28, 38, 0.7);
+      --border: rgba(255, 255, 255, 0.08);
+      --glass: rgba(255, 255, 255, 0.03);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--accent);
+      border-radius: 4px;
+    }
+
+    /* Background elements */
+    .bg-grid {
+      background-image: 
+        linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+
+    .gradient-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(100px);
+      opacity: 0.4;
+      pointer-events: none;
+    }
+
+    .orb-1 {
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, var(--accent) 0%, transparent 70%);
+      top: -200px;
+      right: -100px;
+    }
+
+    .orb-2 {
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, #6366f1 0%, transparent 70%);
+      bottom: 20%;
+      left: -100px;
+    }
+
+    /* Glass effect */
+    .glass {
+      background: var(--glass);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--border);
+    }
+
+    /* Navigation */
+    .nav-link {
+      position: relative;
+      color: var(--muted);
+      transition: color 0.3s ease;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--accent);
+      transition: width 0.3s ease;
+    }
+    .nav-link:hover {
+      color: var(--fg);
+    }
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    /* Buttons */
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #ea580c);
+      color: white;
+      padding: 14px 32px;
+      border-radius: 50px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-primary::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+      transition: left 0.5s ease;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 20px 40px rgba(249, 115, 22, 0.3);
+    }
+    .btn-primary:hover::before {
+      left: 100%;
+    }
+
+    .btn-outline {
+      border: 1px solid var(--border);
+      padding: 14px 32px;
+      border-radius: 50px;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      color: var(--fg);
+    }
+    .btn-outline:hover {
+      border-color: var(--accent);
+      background: rgba(249, 115, 22, 0.1);
+    }
+
+    /* Cards */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      transition: all 0.4s ease;
+    }
+    .card:hover {
+      border-color: rgba(249, 115, 22, 0.3);
+      transform: translateY(-8px);
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Skill tags */
+    .skill-tag {
+      background: var(--glass);
+      border: 1px solid var(--border);
+      padding: 10px 20px;
+      border-radius: 30px;
+      font-size: 14px;
+      transition: all 0.3s ease;
+    }
+    .skill-tag:hover {
+      border-color: var(--accent);
+      background: rgba(249, 115, 22, 0.1);
+      transform: scale(1.05);
+    }
+
+    /* Tool cards */
+    .tool-card {
+      background: var(--glass);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+    .tool-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-4px);
+    }
+
+    /* Progress bar */
+    .progress-bar {
+      height: 4px;
+      background: var(--border);
+      border-radius: 2px;
+      overflow: hidden;
+      margin-top: 12px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-light));
+      border-radius: 2px;
+      transition: width 1s ease;
+    }
+
+    /* Animations */
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-20px); }
+    }
+
+    @keyframes pulse-glow {
+      0%, 100% { opacity: 0.4; }
+      50% { opacity: 0.6; }
+    }
+
+    @keyframes slide-up {
+      from {
+        opacity: 0;
+        transform: translateY(40px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fade-in {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .animate-on-scroll {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .animate-on-scroll.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .stagger-1 { transition-delay: 0.1s; }
+    .stagger-2 { transition-delay: 0.2s; }
+    .stagger-3 { transition-delay: 0.3s; }
+    .stagger-4 { transition-delay: 0.4s; }
+
+    /* Hero specific */
+    .hero-text {
+      background: linear-gradient(135deg, var(--fg) 0%, var(--muted) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .accent-text {
+      color: var(--accent);
+    }
+
+    /* Floating shapes */
+    .floating-shape {
+      position: absolute;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      animation: float 6s ease-in-out infinite;
+    }
+
+    .shape-1 {
+      width: 60px;
+      height: 60px;
+      top: 20%;
+      left: 10%;
+      animation-delay: 0s;
+    }
+
+    .shape-2 {
+      width: 40px;
+      height: 40px;
+      top: 60%;
+      right: 15%;
+      animation-delay: 2s;
+      border-radius: 50%;
+    }
+
+    .shape-3 {
+      width: 80px;
+      height: 80px;
+      bottom: 20%;
+      left: 20%;
+      animation-delay: 4s;
+    }
+
+    /* Section divider */
+    .section-line {
+      width: 60px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), transparent);
+      border-radius: 2px;
+    }
+
+    /* Project card specific */
+    .project-card {
+      position: relative;
+      overflow: hidden;
+    }
+    .project-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--accent), #6366f1);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s ease;
+    }
+    .project-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    /* Contact link */
+    .contact-link {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 20px 24px;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      transition: all 0.3s ease;
+    }
+    .contact-link:hover {
+      border-color: var(--accent);
+      background: rgba(249, 115, 22, 0.05);
+      transform: translateX(8px);
+    }
+    .contact-link svg {
+      color: var(--accent);
+    }
+
+    /* Mobile menu */
+    .mobile-menu {
+      position: fixed;
+      top: 0;
+      right: -100%;
+      width: 100%;
+      height: 100vh;
+      background: var(--bg);
+      z-index: 100;
+      transition: right 0.4s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 32px;
+    }
+    .mobile-menu.active {
+      right: 0;
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    /* Focus states */
+    a:focus-visible, button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 4px;
+    }
+  </style>
+</head>
+<body class="bg-grid">
+  <!-- Background orbs -->
+  <div class="gradient-orb orb-1" style="animation: pulse-glow 4s ease-in-out infinite;"></div>
+  <div class="gradient-orb orb-2" style="animation: pulse-glow 4s ease-in-out infinite 2s;"></div>
+
+  <!-- Floating shapes -->
+  <div class="floating-shape shape-1 hidden lg:block"></div>
+  <div class="floating-shape shape-2 hidden lg:block"></div>
+  <div class="floating-shape shape-3 hidden lg:block"></div>
+
+  <!-- Navigation -->
+  <nav class="fixed top-0 left-0 right-0 z-50 glass">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+      <a href="#" class="text-xl font-bold" style="font-family: 'Space Grotesk', sans-serif;">
+        <span class="accent-text">H</ajeera>
+      </a>
+      
+      <!-- Desktop nav -->
+      <div class="hidden md:flex items-center gap-8">
+        <a href="#about" class="nav-link text-sm font-medium">About</a>
+        <a href="#skills" class="nav-link text-sm font-medium">Skills</a>
+        <a href="#projects" class="nav-link text-sm font-medium">Projects</a>
+        <a href="#experience" class="nav-link text-sm font-medium">Experience</a>
+        <a href="#contact" class="btn-primary text-sm">Contact Me</a>
+      </div>
+
+      <!-- Mobile menu button -->
+      <button id="menuBtn" class="md:hidden p-2" aria-label="Toggle menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile menu -->
+  <div id="mobileMenu" class="mobile-menu">
+    <button id="closeMenu" class="absolute top-6 right-6 p-2" aria-label="Close menu">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </button>
+    <a href="#about" class="text-2xl font-medium mobile-link">About</a>
+    <a href="#skills" class="text-2xl font-medium mobile-link">Skills</a>
+    <a href="#projects" class="text-2xl font-medium mobile-link">Projects</a>
+    <a href="#experience" class="text-2xl font-medium mobile-link">Experience</a>
+    <a href="#contact" class="btn-primary text-lg mt-4">Contact Me</a>
+  </div>
+
+  <!-- Hero Section -->
+  <section id="hero" class="min-h-screen flex items-center relative overflow-hidden pt-20">
+    <div class="max-w-7xl mx-auto px-6 py-20 w-full">
+      <div class="grid lg:grid-cols-2 gap-16 items-center">
+        <div class="space-y-8">
+          <div class="space-y-4">
+            <p class="text-sm font-medium tracking-wider uppercase" style="color: var(--accent);">UI/UX Designer</p>
+            <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight hero-text">
+              Designing intuitive and user-centered digital experiences
+            </h1>
+          </div>
+          <p class="text-lg leading-relaxed" style="color: var(--muted);">
+            Passionate UI/UX designer focused on solving real-world problems through design. 
+            Currently crafting digital experiences while pursuing Computer Science Engineering.
+          </p>
+          <div class="flex flex-wrap gap-4">
+            <a href="#projects" class="btn-primary">View My Work</a>
+            <a href="#contact" class="btn-outline">Get In Touch</a>
+          </div>
+          
+          <!-- Stats -->
+          <div class="flex gap-12 pt-8">
+            <div>
+              <p class="text-3xl font-bold accent-text">2+</p>
+              <p class="text-sm" style="color: var(--muted);">Projects</p>
+            </div>
+            <div>
+              <p class="text-3xl font-bold accent-text">1+</p>
+              <p class="text-sm" style="color: var(--muted);">Internship</p>
+            </div>
+            <div>
+              <p class="text-3xl font-bold accent-text">3rd</p>
+              <p class="text-sm" style="color: var(--muted);">Year CSE</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero visual -->
+        <div class="relative hidden lg:block">
+          <div class="relative w-full aspect-square">
+            <!-- Decorative elements -->
+            <div class="absolute inset-0 glass rounded-3xl transform rotate-6" style="border: 1px solid var(--border);"></div>
+            <div class="absolute inset-4 glass rounded-3xl transform -rotate-3" style="border: 1px solid var(--border);"></div>
+            <div class="absolute inset-8 glass rounded-3xl flex items-center justify-center" style="border: 1px solid rgba(249, 115, 22, 0.3);">
+              <div class="text-center p-8">
+                <div class="w-24 h-24 mx-auto mb-6 rounded-full flex items-center justify-center" style="background: linear-gradient(135deg, var(--accent), #6366f1);">
+                  <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                    <path d="M12 19l7-7 3 3-7 7-3-3z"></path>
+                    <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path>
+                    <path d="M2 2l7.586 7.586"></path>
+                    <circle cx="11" cy="11" r="2"></circle>
+                  </svg>
+                </div>
+                <p class="text-xl font-semibold mb-2">Creating Impact</p>
+                <p class="text-sm" style="color: var(--muted);">Through thoughtful design</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="py-24 relative">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid lg:grid-cols-2 gap-16 items-center">
+        <div class="animate-on-scroll">
+          <div class="relative">
+            <div class="aspect-square rounded-3xl overflow-hidden glass" style="border: 1px solid var(--border);">
+              <div class="absolute inset-0 flex items-center justify-center">
+                <div class="text-center">
+                  <div class="w-32 h-32 mx-auto mb-6 rounded-full" style="background: linear-gradient(135deg, var(--accent), #6366f1);"></div>
+                  <p class="text-2xl font-bold">Hajeera Farwin</p>
+                  <p class="text-sm mt-2" style="color: var(--muted);">UI/UX Designer</p>
+                </div>
+              </div>
+            </div>
+            <!-- Decorative badge -->
+            <div class="absolute -bottom-6 -right-6 glass px-6 py-3 rounded-full" style="border: 1px solid var(--border);">
+              <p class="text-sm font-medium">Open to Opportunities</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="space-y-6 animate-on-scroll stagger-1">
+          <div class="section-line"></div>
+          <h2 class="text-3xl md:text-4xl font-bold">About Me</h2>
+          <div class="space-y-4" style="color: var(--muted);">
+            <p>
+              I'm a passionate UI/UX designer and 3rd-year Computer Science Engineering student at 
+              <span class="text-white font-medium">E.G.S Pillay Engineering College</span>, dedicated to creating 
+              meaningful digital experiences that solve real-world problems.
+            </p>
+            <p>
+              My journey in design began with a curiosity for understanding how people interact with technology. 
+              This led me to explore the intersection of <span class="accent-text font-medium">user psychology</span>, 
+              <span class="accent-text font-medium">aesthetic design</span>, and 
+              <span class="accent-text font-medium">technical feasibility</span>.
+            </p>
+            <p>
+              I believe great design is invisible; it guides users effortlessly toward their goals. 
+              Every project I undertake is an opportunity to make someone's life a little easier, 
+              a little more delightful.
+            </p>
+          </div>
+          
+          <!-- Education card -->
+          <div class="card p-6 mt-8">
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 rounded-xl flex items-center justify-center" style="background: rgba(249, 115, 22, 0.1);">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--accent);">
+                  <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                  <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+                </svg>
+              </div>
+              <div>
+                <p class="font-semibold">B.E Computer Science Engineering</p>
+                <p class="text-sm" style="color: var(--muted);">E.G.S Pillay Engineering College</p>
+                <p class="text-sm mt-1" style="color: var(--accent);">3rd Year Student</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills Section -->
+  <section id="skills" class="py-24 relative">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="text-center mb-16 animate-on-scroll">
+        <div class="section-line mx-auto mb-6"></div>
+        <h2 class="text-3xl md:text-4xl font-bold mb-4">Skills & Expertise</h2>
+        <p style="color: var(--muted); max-width: 600px; margin: 0 auto;">
+          A blend of design thinking, technical knowledge, and creative problem-solving
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- UI/UX Design -->
+        <div class="card p-6 animate-on-scroll stagger-1">
+          <div class="w-14 h-14 rounded-2xl flex items-center justify-center mb-6" style="background: linear-gradient(135deg, rgba(249, 115, 22, 0.2), rgba(249, 115, 22, 0.05));">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--accent);">
+              <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+              <path d="M3 9h18"></path>
+              <path d="M9 21V9"></path>
+            </svg>
+          </div>
+          <h3 class="text-lg font-semibold mb-3">UI/UX Design</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="text-xs px-3 py-1 rounded-full" style="background: var(--glass); border: 1px solid var(--border);">User Research</span>
+            <span class="text-xs px-3 py-1 rounded-full" style="background: var(--glass); border: 1px solid var(--border);">Wireframing</span>
+            <span class="text-xs px-3 py-1 rounded-full" style="background: var(--glass); border: 1px solid var(--border);">Prototyping</span>
+          </div>
+        </div>
+
+        <!-- Tools -->
+        <div class="card p-6 animate-on-scroll stagger-2">
+          <div class="w-14 h-14 rounded-2xl flex items-center justify-center mb-6" style="background: linear-gradient(135deg, rgba(99, 102, 241, 0.2), rgba(99, 102, 241, 0.05));">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: #6366f1;">
+              <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
+            </svg>
+          </div>
+          <h3 class="text-lg font-semibold mb-3">Design Tools</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="text-xs px-3 py-1 rounded-full" style="background: var(--glass); border: 1px solid var(--border);">Figma</span>
+            <span class="text-xs px-3 py-1 rounded-full" style="background: var(--glass); border: 1px solid var(--border);">Canva</span>
+            <span class="text-xs px-3 py-1 rounded-full" style="background: var(--glass); border: 1px solid var(--border);">VS Code</span>
+          </div>
+        </div>
+
+        <!-- Frontend -->
+        <div class="card p-6 animate-on-scroll stagger-3">
+          <div class="w-14 h-14 rounded-2xl flex items-center justify-center mb-6" style="background: linear-gradient(135deg, rgba(34, 197, 94, 0.2), rgba(34, 197, 94, 0.05));">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: #22c55e;">
+              <polyline points="16 18 22 12 16 6"></polyline>
+              <polyline points="8 6 2 12 8 18"></polyline>
+            </svg>
+          </div>
+          <h3 class="text-lg font-semibold mb-3">Frontend Basics</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="text-xs px-3 py-1 rounded-full" style="background: var(--glass); border: 1px solid var(--border);">HTML</span>
+            <span class="text-xs px-3 py-1 rounded-full" style="background: var(--glass); border: 1px solid var(--border);">CSS</span>
+            <span class="text-xs px-3 py-1 rounded-full" style="background: var(--glass); border: 1px solid var(--border);">JavaScript</span>
+          </div>
+        </div>
+
+        <!-- Soft Skills -->
+        <div class="card p-6 animate-on-scroll stagger-4">
+          <div class="w-14 h-14 rounded-2xl flex items-center justify-center mb-6" style="background: linear-gradient(135deg, rgba(236, 72, 153, 0.2), rgba(236, 72, 153, 0.05));">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: #ec4899;">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M8 14s1.5 2 4 2 4-2 4-2"></path>
+              <line x1="9" y1="9" x2="9.01" y2="9"></line>
+              <line x1="15" y1="9" x2="15.01" y2="9"></line>
+            </svg>
+          </div>
+          <h3 class="text-lg font-semibold mb-3">Soft Skills</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="text-xs px-3 py-1 rounded-full" style="background: var(--glass); border: 1px solid var(--border);">Problem Solving</span>
+            <span class="text-xs px-3 py-1 rounded-full" style="background: var(--glass); border: 1px solid var(--border);">Creativity</span>
+            <span class="text-xs px-3 py-1 rounded-full" style="background: var(--glass); border: 1px solid var(--border);">Communication</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section id="projects" class="py-24 relative">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="text-center mb-16 animate-on-scroll">
+        <div class="section-line mx-auto mb-6"></div>
+        <h2 class="text-3xl md:text-4xl font-bold mb-4">Featured Projects</h2>
+        <p style="color: var(--muted); max-width: 600px; margin: 0 auto;">
+          Case studies showcasing my design process and problem-solving approach
+        </p>
+      </div>
+
+      <div class="space-y-8">
+        <!-- Project 1 -->
+        <div class="card project-card p-8 animate-on-scroll">
+          <div class="grid lg:grid-cols-2 gap-8">
+            <div>
+              <div class="flex items-center gap-3 mb-4">
+                <span class="text-xs font-medium px-3 py-1 rounded-full" style="background: rgba(249, 115, 22, 0.1); color: var(--accent);">Mobile App</span>
+                <span class="text-xs font-medium px-3 py-1 rounded-full" style="background: var(--glass); border: 1px solid var(--border);">Navigation</span>
+              </div>
+              <h3 class="text-2xl font-bold mb-4">Mall App - Navigation App</h3>
+              <p class="mb-6" style="color: var(--muted);">
+                A real-time mall navigation app focused on improving indoor wayfinding for users, 
+                designed with a clean, intuitive UI to ensure ease of use across all age groups.
+              </p>
+              <div class="space-y-3 mb-6">
+                <div class="flex items-start gap-3">
+                  <div class="w-2 h-2 rounded-full mt-2" style="background: var(--accent);"></div>
+                  <p class="text-sm" style="color: var(--muted);">Implemented clean, intuitive UI following key UI/UX principles</p>
+                </div>
+                <div class="flex items-start gap-3">
+                  <div class="w-2 h-2 rounded-full mt-2" style="background: var(--accent);"></div>
+                  <p class="text-sm" style="color: var(--muted);">Applied real-world design thinking to address common pain points</p>
+                </div>
+                <div class="flex items-start gap-3">
+                  <div class="w-2 h-2 rounded-full mt-2" style="background: var(--accent);"></div>
+                  <p class="text-sm" style="color: var(--muted);">Gained hands-on experience in user-centric design and prototyping</p>
+                </div>
+              </div>
+            </div>
+            <div class="glass rounded-2xl p-6 flex items-center justify-center" style="border: 1px solid var(--border);">
+              <div class="text-center">
+                <div class="w-16 h-16 mx-auto mb-4 rounded-2xl flex items-center justify-center" style="background: linear-gradient(135deg, var(--accent), #ea580c);">
+                  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                    <circle cx="12" cy="10" r="3"></circle>
+                  </svg>
+                </div>
+                <p class="font-semibold">Indoor Navigation</p>
+                <p class="text-xs mt-1" style="color: var(--muted);">Mall Wayfinding Solution</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 2 -->
+        <div class="card project-card p-8 animate-on-scroll stagger-1">
+          <div class="grid lg:grid-cols-2 gap-8">
+            <div class="order-2 lg:order-1 glass rounded-2xl p-6 flex items-center justify-center" style="border: 1px solid var(--border);">
+              <div class="text-center">
+                <div class="w-16 h-16 mx-auto mb-4 rounded-2xl flex items-center justify-center" style="background: linear-gradient(135deg, #6366f1, #8b5cf6);">
+                  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                    <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                  </svg>
+                </div>
+                <p class="font-semibold">Manzil</p>
+                <p class="text-xs mt-1" style="color: var(--muted);">Hotel Booking Platform</p>
+              </div>
+            </div>
+            <div class="order-1 lg:order-2">
+              <div class="flex items-center gap-3 mb-4">
+                <span class="text-xs font-medium px-3 py-1 rounded-full" style="background: rgba(99, 102, 241, 0.1); color: #6366f1;">Mobile App</span>
+                <span class="text-xs font-medium px-3 py-1 rounded-full" style="background: var(--glass); border: 1px solid var(--border);">Booking</span>
+              </div>
+              <h3 class="text-2xl font-bold mb-4">Manzil - Hotel Booking App</h3>
+              <p class="mb-6" style="color: var(--muted);">
+                A user-friendly hotel booking app with a clean and intuitive interface for easy navigation, 
+                simplifying the booking process with smart search and seamless reservation flow.
+              </p>
+              <div class="space-y-3 mb-6">
+                <div class="flex items-start gap-3">
+                  <div class="w-2 h-2 rounded-full mt-2" style="background: #6366f1;"></div>
+                  <p class="text-sm" style="color: var(--muted);">Smart search with comprehensive filters</p>
+                </div>
+                <div class="flex items-start gap-3">
+                  <div class="w-2 h-2 rounded-full mt-2" style="background: #6366f1;"></div>
+                  <p class="text-sm" style="color: var(--muted);">Seamless reservation flow for enhanced UX</p>
+                </div>
+                <div class="flex items-start gap-3">
+                  <div class="w-2 h-2 rounded-full mt-2" style="background: #6366f1;"></div>
+                  <p class="text-sm" style="color: var(--muted);">Improved usability and user trust through design</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience Section -->
+  <section id="experience" class="py-24 relative">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid lg:grid-cols-2 gap-16">
+        <!-- Experience -->
+        <div class="animate-on-scroll">
+          <div class="section-line mb-6"></div>
+          <h2 class="text-3xl font-bold mb-8">Experience</h2>
+          
+          <div class="card p-6 mb-6">
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0" style="background: linear-gradient(135deg, var(--accent), #ea580c);">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                  <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                  <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-semibold text-lg">UI/UX Intern</h3>
+                <p class="text-sm" style="color: var(--accent);">Cognifyz Technologies</p>
+                <p class="text-xs mt-1" style="color: var(--muted);">Online Internship</p>
+                <p class="text-sm mt-3" style="color: var(--muted);">
+                  Worked on various design tasks, improved UI skills through hands-on projects, 
+                  and gained real-world exposure to professional design workflows.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Certifications -->
+        <div class="animate-on-scroll stagger-1">
+          <div class="section-line mb-6"></div>
+          <h2 class="text-3xl font-bold mb-8">Certifications</h2>
+          
+          <div class="space-y-4">
+            <div class="card p-6">
+              <div class="flex items-start gap-4">
+                <div class="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0" style="background: rgba(249, 115, 22, 0.1);">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--accent);">
+                    <circle cx="12" cy="8" r="7"></circle>
+                    <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline>
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="font-semibold">UI/UX Design Certification</h3>
+                  <p class="text-sm" style="color: var(--muted);">FYC Technologies, Tanjore</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="card p-6">
+              <div class="flex items-start gap-4">
+                <div class="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0" style="background: rgba(99, 102, 241, 0.1);">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: #6366f1;">
+                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="font-semibold">Second Prize - App Innovation Contest</h3>
+                  <p class="text-sm" style="color: var(--muted);">Recognition for innovative app design</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tools Section -->
+  <section class="py-24 relative">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="text-center mb-16 animate-on-scroll">
+        <div class="section-line mx-auto mb-6"></div>
+        <h2 class="text-3xl md:text-4xl font-bold mb-4">Tools I Use</h2>
+        <p style="color: var(--muted);">Proficiency in industry-standard design tools</p>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-3 gap-6 max-w-3xl mx-auto">
+        <div class="tool-card animate-on-scroll stagger-1">
+          <div class="w-16 h-16 mx-auto mb-4 rounded-2xl flex items-center justify-center" style="background: linear-gradient(135deg, #f97316, #ea580c);">
+            <span class="text-2xl font-bold text-white">F</span>
+          </div>
+          <p class="font-semibold mb-1">Figma</p>
+          <p class="text-xs" style="color: var(--accent);">Intermediate</p>
+          <div class="progress-bar">
+            <div class="progress-fill" style="width: 70%;"></div>
+          </div>
+        </div>
+
+        <div class="tool-card animate-on-scroll stagger-2">
+          <div class="w-16 h-16 mx-auto mb-4 rounded-2xl flex items-center justify-center" style="background: linear-gradient(135deg, #00c4cc, #7b2ff7);">
+            <span class="text-2xl font-bold text-white">C</span>
+          </div>
+          <p class="font-semibold mb-1">Canva</p>
+          <p class="text-xs" style="color: var(--accent);">Intermediate</p>
+          <div class="progress-bar">
+            <div class="progress-fill" style="width: 70%;"></div>
+          </div>
+        </div>
+
+        <div class="tool-card animate-on-scroll stagger-3">
+          <div class="w-16 h-16 mx-auto mb-4 rounded-2xl flex items-center justify-center" style="background: linear-gradient(135deg, #007acc, #1a1a1a);">
+            <span class="text-2xl font-bold text-white">VS</span>
+          </div>
+          <p class="font-semibold mb-1">VS Code</p>
+          <p class="text-xs" style="color: var(--muted);">Beginner</p>
+          <div class="progress-bar">
+            <div class="progress-fill" style="width: 40%;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="py-24 relative">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="text-center mb-16 animate-on-scroll">
+        <div class="section-line mx-auto mb-6"></div>
+        <h2 class="text-3xl md:text-4xl font-bold mb-4">Let's Connect</h2>
+        <p style="color: var(--muted); max-width: 500px; margin: 0 auto;">
+          I'm always open to discussing new projects, creative ideas, or opportunities to be part of your vision.
+        </p>
+      </div>
+
+      <div class="max-w-xl mx-auto space-y-4">
+        <a href="mailto:hajeehaja05@gmail.com" class="contact-link animate-on-scroll stagger-1">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+            <polyline points="22,6 12,13 2,6"></polyline>
+          </svg>
+          <div>
+            <p class="text-xs" style="color: var(--muted);">Email</p>
+            <p class="font-medium">hajeehaja05@gmail.com</p>
+          </div>
+        </a>
+
+        <a href="tel:6380207738" class="contact-link animate-on-scroll stagger-2">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+          </svg>
+          <div>
+            <p class="text-xs" style="color: var(--muted);">Phone</p>
+            <p class="font-medium">6380207738</p>
+          </div>
+        </a>
+
+        <a href="https://www.linkedin.com/in/hajeera-farwin-719177330" target="_blank" rel="noopener noreferrer" class="contact-link animate-on-scroll stagger-3">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+            <rect x="2" y="9" width="4" height="12"></rect>
+            <circle cx="4" cy="4" r="2"></circle>
+          </svg>
+          <div>
+            <p class="text-xs" style="color: var(--muted);">LinkedIn</p>
+            <p class="font-medium">Hajeera Farwin</p>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-8 border-t" style="border-color: var(--border);">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+        <p class="text-sm" style="color: var(--muted);">
+          2024 Hajeera Farwin. Crafted with passion.
+        </p>
+        <div class="flex items-center gap-6">
+          <a href="mailto:hajeehaja05@gmail.com" class="text-sm hover:text-white transition-colors" style="color: var(--muted);">Email</a>
+          <a href="https://www.linkedin.com/in/hajeera-farwin-719177330" target="_blank" rel="noopener noreferrer" class="text-sm hover:text-white transition-colors" style="color: var(--muted);">LinkedIn</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Initialize variables first
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const closeMenu = document.getElementById('closeMenu');
+    const mobileLinks = document.querySelectorAll('.mobile-link');
+
+    // Mobile menu toggle
+    function openMenu() {
+      mobileMenu.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeMenuFn() {
+      mobileMenu.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    menuBtn.addEventListener('click', openMenu);
+    closeMenu.addEventListener('click', closeMenuFn);
+
+    mobileLinks.forEach(link => {
+      link.addEventListener('click', closeMenuFn);
+    });
+
+    // Scroll reveal animation
+    const observerOptions = {
+      root: null,
+      rootMargin: '0px',
+      threshold: 0.1
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.animate-on-scroll').forEach(el => {
+      observer.observe(el);
+    });
+
+    // Navbar background on scroll
+    const nav = document.querySelector('nav');
+    let lastScroll = 0;
+
+    window.addEventListener('scroll', () => {
+      const currentScroll = window.pageYOffset;
+      
+      if (currentScroll > 50) {
+        nav.style.background = 'rgba(12, 15, 20, 0.95)';
+      } else {
+        nav.style.background = 'rgba(255, 255, 255, 0.03)';
+      }
+      
+      lastScroll = currentScroll;
+    });
+
+    // Smooth scroll for navigation links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+        }
+      });
+    });
+
+    // Parallax effect for orbs
+    let ticking = false;
+    window.addEventListener('scroll', () => {
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          const scrolled = window.pageYOffset;
+          const orbs = document.querySelectorAll('.gradient-orb');
+          orbs.forEach((orb, index) => {
+            const speed = 0.1 + (index * 0.05);
+            orb.style.transform = `translateY(${scrolled * speed}px)`;
+          });
+          ticking = false;
+        });
+        ticking = true;
+      }
+    });
+
+    // Animate progress bars on scroll
+    const progressObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const progressFill = entry.target.querySelector('.progress-fill');
+          if (progressFill) {
+            const width = progressFill.style.width;
+            progressFill.style.width = '0%';
+            setTimeout(() => {
+              progressFill.style.width = width;
+            }, 100);
+          }
+        }
+      });
+    }, { threshold: 0.5 });
+
+    document.querySelectorAll('.tool-card').forEach(card => {
+      progressObserver.observe(card);
+    });
+
+    // Reduced motion check
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (prefersReducedMotion.matches) {
+      document.querySelectorAll('.animate-on-scroll').forEach(el => {
+        el.classList.add('visible');
+      });
+    }
+  </script>
+</body>
+</html>
